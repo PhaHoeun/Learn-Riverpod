@@ -1,7 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:learn_riverpod/auth/notifier/auth_notifier.dart';
-import 'package:learn_riverpod/lesson7/screen/fetch_product_screen.dart';
+import 'package:learn_riverpod/main/main_screen.dart';
 import 'package:material_ui/material_ui.dart';
 
 class LoginScreen extends ConsumerStatefulWidget {
@@ -33,6 +33,38 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
         .signIn(_usernameController.text.trim(), _passwordController.text);
   }
 
+  InputDecoration _inputDecoration(
+    BuildContext context, {
+    required String label,
+    required String hint,
+    required IconData icon,
+    Widget? suffixIcon,
+  }) {
+    final colorScheme = Theme.of(context).colorScheme;
+    OutlineInputBorder border(Color color, [double width = 1]) =>
+        OutlineInputBorder(
+          borderRadius: BorderRadius.circular(14),
+          borderSide: BorderSide(color: color, width: width),
+        );
+
+    return InputDecoration(
+      labelText: label,
+      hintText: hint,
+      floatingLabelBehavior: FloatingLabelBehavior.auto,
+      prefixIcon: Icon(icon),
+      suffixIcon: suffixIcon,
+      filled: true,
+      fillColor: colorScheme.surface,
+      contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 18),
+      border: border(colorScheme.outlineVariant),
+      enabledBorder: border(colorScheme.outlineVariant),
+      disabledBorder: border(colorScheme.outlineVariant.withValues(alpha: 0.4)),
+      focusedBorder: border(colorScheme.primary, 1.8),
+      errorBorder: border(colorScheme.error),
+      focusedErrorBorder: border(colorScheme.error, 1.8),
+    );
+  }
+
   String _errorText(Object error) {
     if (error is DioException) {
       if (error.response?.statusCode == 401) {
@@ -53,7 +85,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
           token != null &&
           token.isNotEmpty) {
         Navigator.of(context).pushReplacement(
-          MaterialPageRoute<void>(builder: (_) => const FetchProductScreen()),
+          MaterialPageRoute<void>(builder: (_) => const MainScreen()),
         );
       }
     });
@@ -77,17 +109,10 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     Center(
-                      child: Container(
-                        padding: const EdgeInsets.all(18),
-                        decoration: BoxDecoration(
-                          color: colorScheme.primaryContainer,
-                          shape: BoxShape.circle,
-                        ),
-                        child: Icon(
-                          Icons.storefront_rounded,
-                          size: 44,
-                          color: colorScheme.onPrimaryContainer,
-                        ),
+                      child: Image.asset(
+                        'assets/images/logo.png',
+                        width: 120,
+                        height: 120,
                       ),
                     ),
                     const SizedBox(height: 24),
@@ -138,10 +163,11 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                       controller: _usernameController,
                       enabled: !isLoading,
                       textInputAction: TextInputAction.next,
-                      decoration: const InputDecoration(
-                        labelText: 'Username',
-                        prefixIcon: Icon(Icons.person_outline_rounded),
-                        border: OutlineInputBorder(),
+                      decoration: _inputDecoration(
+                        context,
+                        label: 'Username',
+                        hint: 'Enter your username',
+                        icon: Icons.person_outline_rounded,
                       ),
                       validator: (v) => (v == null || v.trim().isEmpty)
                           ? 'Username is required'
@@ -154,10 +180,11 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                       obscureText: _obscure,
                       textInputAction: TextInputAction.done,
                       onFieldSubmitted: (_) => _submit(),
-                      decoration: InputDecoration(
-                        labelText: 'Password',
-                        prefixIcon: const Icon(Icons.lock_outline_rounded),
-                        border: const OutlineInputBorder(),
+                      decoration: _inputDecoration(
+                        context,
+                        label: 'Password',
+                        hint: 'Enter your password',
+                        icon: Icons.lock_outline_rounded,
                         suffixIcon: IconButton(
                           onPressed: () => setState(() => _obscure = !_obscure),
                           icon: Icon(

@@ -1,7 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:learn_riverpod/auth/notifier/auth_notifier.dart';
 import 'package:learn_riverpod/auth/screen/login_screen.dart';
-import 'package:learn_riverpod/lesson7/screen/fetch_product_screen.dart';
+import 'package:learn_riverpod/main/main_screen.dart';
 import 'package:material_ui/material_ui.dart';
 
 class SplashScreen extends ConsumerStatefulWidget {
@@ -37,7 +37,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
     Navigator.of(context).pushReplacement(
       MaterialPageRoute<void>(
         builder: (_) =>
-            hasToken ? const FetchProductScreen() : const LoginScreen(),
+            hasToken ? const MainScreen() : const LoginScreen(),
       ),
     );
   }
@@ -46,28 +46,17 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
     return Scaffold(
-      backgroundColor: colorScheme.primary,
+      backgroundColor: Colors.white,
       body: Center(
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Container(
-              padding: const EdgeInsets.all(22),
-              decoration: BoxDecoration(
-                color: colorScheme.onPrimary.withValues(alpha: 0.15),
-                shape: BoxShape.circle,
-              ),
-              child: Icon(
-                Icons.storefront_rounded,
-                size: 64,
-                color: colorScheme.onPrimary,
-              ),
-            ),
-            const SizedBox(height: 20),
+            Image.asset('assets/images/logo.png', width: 160, height: 160),
+            const SizedBox(height: 8),
             Text(
               'Store App',
               style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                color: colorScheme.onPrimary,
+                color: const Color(0xFF16213E),
                 fontWeight: FontWeight.bold,
               ),
             ),
@@ -77,7 +66,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
               height: 24,
               child: CircularProgressIndicator(
                 strokeWidth: 2.5,
-                color: colorScheme.onPrimary,
+                color: colorScheme.primary,
               ),
             ),
           ],
