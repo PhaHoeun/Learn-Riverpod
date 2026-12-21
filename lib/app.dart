@@ -1,4 +1,4 @@
-import 'package:learn_riverpod/lesson7/screen/fetch_product_screen.dart';
+import 'package:learn_riverpod/auth/screen/splash_screen.dart';
 import 'package:material_ui/material_ui.dart';
 
 class App extends StatelessWidget {
@@ -12,7 +12,7 @@ class App extends StatelessWidget {
         colorSchemeSeed: Colors.indigo,
         useMaterial3: true,
       ),
-      home: FetchProductScreen(),
+      home: const SplashScreen(),
     );
   }
 }
