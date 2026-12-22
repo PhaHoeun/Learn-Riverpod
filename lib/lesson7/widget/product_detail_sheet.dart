@@ -9,11 +9,13 @@ class ProductDetailSheet extends StatelessWidget {
     required this.product,
     required this.onEdit,
     required this.onDelete,
+    required this.onAddToCart,
   });
 
   final ProductModel product;
   final VoidCallback onEdit;
   final VoidCallback onDelete;
+  final VoidCallback onAddToCart;
 
   @override
   Widget build(BuildContext context) {
@@ -114,6 +116,15 @@ class ProductDetailSheet extends StatelessWidget {
                 ),
               ),
             ],
+          ),
+          const SizedBox(height: 10),
+          FilledButton.tonalIcon(
+            onPressed: onAddToCart,
+            style: FilledButton.styleFrom(
+              padding: const EdgeInsets.symmetric(vertical: 14),
+            ),
+            icon: const Icon(Icons.add_shopping_cart_rounded),
+            label: const Text('Add to Cart'),
           ),
         ],
       ),

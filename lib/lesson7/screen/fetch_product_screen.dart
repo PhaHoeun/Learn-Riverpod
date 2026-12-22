@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:learn_riverpod/cart/notifier/cart_notifier.dart';
 import 'package:learn_riverpod/lesson7/model/product_model.dart';
 import 'package:learn_riverpod/lesson7/notifier/fetch_product_notifier.dart';
 import 'package:learn_riverpod/lesson7/widget/product_card.dart';
@@ -92,6 +93,33 @@ class _FetchProductScreenState extends ConsumerState<FetchProductScreen> {
     }
   }
 
+  Future<void> _addToCart(ProductModel product) async {
+    try {
+      await ref.read(cartNotifierProvider.notifier).addToCart(product.id);
+      if (mounted) {
+        ScaffoldMessenger.of(context)
+          ..hideCurrentSnackBar()
+          ..showSnackBar(
+            SnackBar(
+              content: Text('Added "${product.title}" to cart'),
+              behavior: SnackBarBehavior.floating,
+            ),
+          );
+      }
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context)
+          ..hideCurrentSnackBar()
+          ..showSnackBar(
+            SnackBar(
+              content: Text('Failed to add to cart: $e'),
+              behavior: SnackBarBehavior.floating,
+            ),
+          );
+      }
+    }
+  }
+
   void _openProductDetail(ProductModel product) {
     showModalBottomSheet<void>(
       context: context,
@@ -107,6 +135,10 @@ class _FetchProductScreenState extends ConsumerState<FetchProductScreen> {
         onDelete: () {
           Navigator.of(context).pop();
           _confirmDelete(product);
+        },
+        onAddToCart: () {
+          Navigator.of(context).pop();
+          _addToCart(product);
         },
       ),
     );
@@ -307,7 +339,7 @@ class _FetchProductScreenState extends ConsumerState<FetchProductScreen> {
                                 crossAxisCount: crossAxisCount,
                                 crossAxisSpacing: 12,
                                 mainAxisSpacing: 12,
-                                childAspectRatio: 0.66,
+                                childAspectRatio: 0.58,
                               ),
                               itemCount: filtered.length,
                               itemBuilder: (context, index) {
@@ -317,6 +349,7 @@ class _FetchProductScreenState extends ConsumerState<FetchProductScreen> {
                                   onTap: () => _openProductDetail(item),
                                   onEdit: () => _openProductForm(product: item),
                                   onDelete: () => _confirmDelete(item),
+                                  onAddToCart: () => _addToCart(item),
                                 );
                               },
                             );
